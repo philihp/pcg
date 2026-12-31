@@ -3,7 +3,8 @@
     "XSH_RR": 0,
     "XSH_RS": 1,
     "XSL_RR": 2,
-    "RXS_M_XS": 4
+    "RXS_M_XS": 4,
+    "RXS_M": 5
   },
   "StreamScheme": {
     "SETSEQ": 0,
@@ -2042,6 +2043,516 @@
         "lo": 998052359
       },
       "list": [2, 4, 5, 3],
+      "rewound": {
+        "hi": 1009678551,
+        "lo": 3274701223
+      },
+      "jumpedBack": {
+        "hi": 1732656011,
+        "lo": 2552667463
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 0,
+      "seed": "42",
+      "state": {
+        "state": {
+          "hi": 408356536,
+          "lo": 741213176
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 0
+      },
+      "outputs": [44, 15, 88, 68, 1],
+      "rejecting": [1640743295, 1195700339, 513775819],
+      "next": 1702083815,
+      "jumped": {
+        "hi": 2010479146,
+        "lo": 2408563984
+      },
+      "list": [4, 5, 8, 8],
+      "rewound": {
+        "hi": 408356536,
+        "lo": 741213176
+      },
+      "jumpedBack": {
+        "hi": 2727350214,
+        "lo": 1718489568
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 0,
+      "seed": "-1",
+      "state": {
+        "state": {
+          "hi": 1116930844,
+          "lo": 1326557033
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 0
+      },
+      "outputs": [55, 53, 73, 80, 97],
+      "rejecting": [1224672606, 664654024, 1632421131],
+      "next": 1663026953,
+      "jumped": {
+        "hi": 2870602247,
+        "lo": 1591934753
+      },
+      "list": [5, 3, 3, 0],
+      "rewound": {
+        "hi": 1116930844,
+        "lo": 1326557033
+      },
+      "jumpedBack": {
+        "hi": 3982986200,
+        "lo": 2336211633
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 0,
+      "seed": "9007199254740991",
+      "state": {
+        "state": {
+          "hi": 674431772,
+          "lo": 1326557033
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 0
+      },
+      "outputs": [80, 13, 81, 68, 17],
+      "rejecting": [2020886531, 791007468, 1425964882],
+      "next": 2121874913,
+      "jumped": {
+        "hi": 347728391,
+        "lo": 1591934753
+      },
+      "list": [0, 3, 1, 8],
+      "rewound": {
+        "hi": 674431772,
+        "lo": 1326557033
+      },
+      "jumpedBack": {
+        "hi": 3473378264,
+        "lo": 2336211633
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 0,
+      "seed": "12345",
+      "state": {
+        "state": {
+          "hi": 2733429691,
+          "lo": 2965956507
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 0
+      },
+      "outputs": [79, 97, 82, 99, 29],
+      "rejecting": [1403905630, 1988146748, 77532433],
+      "next": 4135630397,
+      "jumped": {
+        "hi": 3325350842,
+        "lo": 2433236627
+      },
+      "list": [9, 7, 2, 9],
+      "rewound": {
+        "hi": 2733429691,
+        "lo": 2965956507
+      },
+      "jumpedBack": {
+        "hi": 2548696530,
+        "lo": 2170522531
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 0,
+      "seed": "54",
+      "state": {
+        "state": {
+          "hi": 1009678551,
+          "lo": 3274701332
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 0
+      },
+      "outputs": [47, 84, 83, 79, 83],
+      "rejecting": [1165752634, 1602066230, 480306134],
+      "next": 1888966684,
+      "jumped": {
+        "hi": 272200387,
+        "lo": 1138216108
+      },
+      "list": [7, 4, 3, 9],
+      "rewound": {
+        "hi": 1009678551,
+        "lo": 3274701332
+      },
+      "jumpedBack": {
+        "hi": 878695766,
+        "lo": 747038332
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 1,
+      "seed": "42",
+      "state": {
+        "state": {
+          "hi": 744260151,
+          "lo": 597001434
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 1
+      },
+      "outputs": [64, 47, 11, 7, 54],
+      "rejecting": [883330115, 139530958, 1048563369],
+      "next": 514209447,
+      "jumped": {
+        "hi": 2035957610,
+        "lo": 1897675554
+      },
+      "list": [4, 7, 1, 7],
+      "rewound": {
+        "hi": 744260151,
+        "lo": 597001434
+      },
+      "jumpedBack": {
+        "hi": 3242020147,
+        "lo": 2495617938
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 1,
+      "seed": "-1",
+      "state": {
+        "state": {
+          "hi": 1452834459,
+          "lo": 1182345291
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 1
+      },
+      "outputs": [61, 56, 17, 57, 4],
+      "rejecting": [833321612, 1956002808, 1758227155],
+      "next": 605442256,
+      "jumped": {
+        "hi": 2896080711,
+        "lo": 1081046323
+      },
+      "list": [1, 6, 7, 7],
+      "rewound": {
+        "hi": 1452834459,
+        "lo": 1182345291
+      },
+      "jumpedBack": {
+        "hi": 202688837,
+        "lo": 3113340003
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 1,
+      "seed": "9007199254740991",
+      "state": {
+        "state": {
+          "hi": 1010335387,
+          "lo": 1182345291
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 1
+      },
+      "outputs": [26, 13, 89, 86, 12],
+      "rejecting": [908202363, 185867371, 908529945],
+      "next": 1605912813,
+      "jumped": {
+        "hi": 373206855,
+        "lo": 1081046323
+      },
+      "list": [6, 3, 9, 6],
+      "rewound": {
+        "hi": 1010335387,
+        "lo": 1182345291
+      },
+      "jumpedBack": {
+        "hi": 3988048197,
+        "lo": 3113340003
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 1,
+      "seed": "12345",
+      "state": {
+        "state": {
+          "hi": 3069333306,
+          "lo": 2821744765
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 1
+      },
+      "outputs": [43, 7, 98, 34, 99],
+      "rejecting": [513643849, 1213192550, 367759815],
+      "next": 463349707,
+      "jumped": {
+        "hi": 3350829306,
+        "lo": 1922348197
+      },
+      "list": [3, 7, 8, 4],
+      "rewound": {
+        "hi": 3069333306,
+        "lo": 2821744765
+      },
+      "jumpedBack": {
+        "hi": 3063366463,
+        "lo": 2947650901
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 1,
+      "seed": "54",
+      "state": {
+        "state": {
+          "hi": 1345582166,
+          "lo": 3130489590
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 1
+      },
+      "outputs": [31, 1, 14, 98, 98],
+      "rejecting": [839260649, 2087748249, 788688648],
+      "next": 426593001,
+      "jumped": {
+        "hi": 297678851,
+        "lo": 627327678
+      },
+      "list": [1, 1, 4, 8],
+      "rewound": {
+        "hi": 1345582166,
+        "lo": 3130489590
+      },
+      "jumpedBack": {
+        "hi": 1393365699,
+        "lo": 1524166702
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 3,
+      "seed": "42",
+      "state": {
+        "state": {
+          "hi": 408356536,
+          "lo": 741213067
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 3
+      },
+      "outputs": [15, 45, 27, 14, 50],
+      "rejecting": [583311665, 2907801, 1816975367],
+      "next": 1480842445,
+      "jumped": {
+        "hi": 675237249,
+        "lo": 2268400235
+      },
+      "list": [5, 5, 7, 4],
+      "rewound": {
+        "hi": 408356536,
+        "lo": 741213067
+      },
+      "jumpedBack": {
+        "hi": 3581310459,
+        "lo": 3524118699
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 3,
+      "seed": "-1",
+      "state": {
+        "state": {
+          "hi": 1116930844,
+          "lo": 1326556924
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 3
+      },
+      "outputs": [25, 15, 98, 40, 20],
+      "rejecting": [283642466, 998366749, 469971471],
+      "next": 2431126115,
+      "jumped": {
+        "hi": 1535360350,
+        "lo": 1451771004
+      },
+      "list": [5, 5, 8, 0],
+      "rewound": {
+        "hi": 1116930844,
+        "lo": 1326556924
+      },
+      "jumpedBack": {
+        "hi": 541979149,
+        "lo": 4141840764
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 3,
+      "seed": "9007199254740991",
+      "state": {
+        "state": {
+          "hi": 674431772,
+          "lo": 1326556924
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 3
+      },
+      "outputs": [83, 33, 7, 90, 82],
+      "rejecting": [1502109734, 1804318384, 1333596258],
+      "next": 3951802033,
+      "jumped": {
+        "hi": 3307453790,
+        "lo": 1451771004
+      },
+      "list": [3, 3, 7, 0],
+      "rewound": {
+        "hi": 674431772,
+        "lo": 1326556924
+      },
+      "jumpedBack": {
+        "hi": 32371213,
+        "lo": 4141840764
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 3,
+      "seed": "12345",
+      "state": {
+        "state": {
+          "hi": 2733429691,
+          "lo": 2965956398
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 3
+      },
+      "outputs": [88, 93, 47, 27, 48],
+      "rejecting": [450049344, 1916049875, 1555081378],
+      "next": 2597532993,
+      "jumped": {
+        "hi": 1990108945,
+        "lo": 2293072878
+      },
+      "list": [8, 3, 7, 7],
+      "rewound": {
+        "hi": 2733429691,
+        "lo": 2965956398
+      },
+      "jumpedBack": {
+        "hi": 3402656775,
+        "lo": 3976151662
+      }
+    },
+    {
+      "outputFnType": 5,
+      "streamScheme": 3,
+      "seed": "54",
+      "state": {
+        "state": {
+          "hi": 1009678551,
+          "lo": 3274701223
+        },
+        "streamId": {
+          "hi": 0,
+          "lo": 109
+        },
+        "variant": "pcg32",
+        "outputFnType": 5,
+        "streamScheme": 3
+      },
+      "outputs": [77, 7, 56, 84, 71],
+      "rejecting": [786692828, 484895059, 1912889470],
+      "next": 778760607,
+      "jumped": {
+        "hi": 3231925786,
+        "lo": 998052359
+      },
+      "list": [7, 7, 6, 4],
       "rewound": {
         "hi": 1009678551,
         "lo": 3274701223

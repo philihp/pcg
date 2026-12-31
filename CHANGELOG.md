@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+- Added the `RXS_M` output function, `OutputFnType.RXS_M`, with the tag
+  value 5. It is the reference `pcg_output_rxs_m_64_32`: a random xor-shift,
+  a multiply, and the high 32 bits of the product as the output. The tests
+  compare it with a BigInt copy of the reference formula.
+
+### Deprecated
+
+- `OutputFnType.RXS_M_XS` is deprecated. Use `RXS_M`. `RXS_M_XS` is not the
+  PCG function of that name. It has the constants of the 16-bit reference
+  function, and a fixed xor where the reference has a random shift. Two
+  defects follow:
+  - The low bits of the output have short periods. Bit 0 repeats after 2^25
+    draws, so `randomInt(0, 2)` repeats after 33,554,432 draws.
+  - The top 8 bits of the state do not reach the output.
+- The rollout has two steps, so that no stored state changes:
+  - **This release.** The output of `RXS_M_XS` does not change. A stored
+    state replays the same values, and a seeded run gives the same results.
+    Only the note and the new function are added.
+  - **5.0.0.** The name `OutputFnType.RXS_M_XS` goes. The tag value 4 stays
+    in the output function switch, so a stored state continues to replay.
+
 ## 4.1.0
 
 - **Supports Node.js 14 and later again.** The 4.0.0 code already ran on
