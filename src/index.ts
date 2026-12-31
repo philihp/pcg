@@ -71,9 +71,30 @@ const accept = (min: number, bound: number, n: number, nextPcg: PCGState): [numb
 const redraw = (min: number, bound: number, threshold: number, n: number, nextPcg: PCGState): [number, PCGState] =>
   n < threshold ? redraw(min, bound, threshold, output(nextPcg), advance(nextPcg, 1)) : accept(min, bound, n, nextPcg)
 
+// Why randomInt cannot draw from the number range [min, max).
+const rangeProblem = (min: number, max: number): string =>
+  Number.isFinite(min) && Number.isFinite(max)
+    ? max > min
+      ? 'max - min must not be more than 2^32'
+      : 'max must be more than min'
+    : 'min and max must be finite numbers'
+
+// The error for a range that randomInt cannot draw from. Only the failure
+// path calls this, so a good draw pays for one condition and nothing else.
+const rangeError = (min: number, max: number): Error =>
+  typeof min === 'number' && typeof max === 'number'
+    ? new RangeError(`randomInt: ${rangeProblem(min, max)}, but min is ${min} and max is ${max}`)
+    : new TypeError(`randomInt: min and max must be numbers, but their types are ${typeof min} and ${typeof max}`)
+
 const randomIntImpl = (min: number, max: number, pcg: PCGState): [number, PCGState] => {
   const bound = max - min
-  if (bound < 0 || bound > OUTPUT_MAX_RANGE) throw new RangeError()
+  // The condition says what is good, so that NaN fails it: a NaN bound and
+  // an empty range passed the old `bound < 0` test and came back as NaN.
+  // For two numbers, a good bound also proves that each limit is finite.
+  // The type tests stop a string limit, which gave a string result.
+  if (!(bound > 0 && bound <= OUTPUT_MAX_RANGE) || typeof min !== 'number' || typeof max !== 'number') {
+    throw rangeError(min, max)
+  }
 
   const n = output(pcg)
   const nextPcg = advance(pcg, 1)
