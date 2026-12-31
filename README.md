@@ -65,7 +65,7 @@ const state = createPcg32(
 
 ### Drawing values
 
-- `randomInt(min, max, state) → [number, PCGState]` — uniform integer in `[min, max)`. Curried so `const random = randomInt(min, max); random(state)` also works.
+- `randomInt(min, max, state) → [number, PCGState]` — uniform integer in `[min, max)`. Curried so `const random = randomInt(min, max); random(state)` also works. Give integers for `min` and `max`. A draw throws a `RangeError` when `min` or `max` is not a finite number, when `max` is not more than `min`, or when `max - min` is more than 2^32.
 - `randomList(length, rng, state) → [value, PCGState][]` — runs `rng` `length` times, threading the state. Also fully curried.
 - `getOutput(state) → number` — output at the current state without advance.
 
