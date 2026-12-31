@@ -3,16 +3,18 @@ import type { Uint64 } from './types'
 const MASK_32 = 0xffffffffn
 
 /**
- * @deprecated Will be removed in 3.0.0. The library no longer uses BigInt
+ * @deprecated Will be removed in 5.0.0. The library no longer uses BigInt
  * internally; if you need a bigint, do `(BigInt(hi) << 32n) | BigInt(lo)` at
  * the call site.
  */
 export const toBigInt = ({ hi, lo }: Uint64): bigint => (BigInt(hi) << 32n) | BigInt(lo)
 
 /**
- * @deprecated Will be removed in 3.0.0. The library no longer uses BigInt
- * internally; if you need to construct a Uint64 from a bigint, split it as
+ * @deprecated Will be removed in 5.0.0. If you need to construct a Uint64
+ * from a bigint, split it as
  * `{ hi: Number((v >> 32n) & 0xffffffffn), lo: Number(v & 0xffffffffn) }`.
+ * Only the export from the package entry point goes: seeding still uses this
+ * function internally.
  */
 export const fromBigInt = (value: bigint): Uint64 => ({
   hi: Number((value >> 32n) & MASK_32),

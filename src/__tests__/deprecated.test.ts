@@ -1,6 +1,6 @@
 // Smoke tests for the @deprecated 2.0.0-era exports that we keep around as
-// aliases until 3.0.0. If any of these stop working, downstream consumers who
-// upgraded to 2.0.0 will see a hard break.
+// aliases until 5.0.0. If any of these stop working before then, downstream
+// consumers on 2.x, 3.x or 4.x will see a hard break.
 
 import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
