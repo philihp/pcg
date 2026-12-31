@@ -57,11 +57,15 @@ const state = createPcg32(
 
 **Stream schemes** (`StreamScheme`) — how the increment is chosen each step.
 
-| Variant              | Notes                                                                             |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `SETSEQ` _(default)_ | Per-state stream id; lets independent streams coexist from one seed family.       |
-| `ONESEQ`             | Single fixed increment; ignores `streamId`.                                       |
-| `MCG`                | Multiplicative congruential generator (no increment). Fastest, but period halved. |
+| Variant              | Notes                                                                       |
+| -------------------- | --------------------------------------------------------------------------- |
+| `SETSEQ` _(default)_ | Per-state stream id; lets independent streams coexist from one seed family. |
+| `ONESEQ`             | Single fixed increment. `streamId` changes only the start state.            |
+| `MCG`                | Multiplicative congruential generator (no increment). Fastest. Period 2^62. |
+
+`ONESEQ` and `MCG` do not use `streamId` as the increment. But `createPcg32` adds `streamId` to the seed in each scheme. Thus a different `streamId` gives a different start state.
+
+The period of `SETSEQ` and `ONESEQ` is 2^64. The period of `MCG` is 2^62, a quarter of 2^64, when the state is odd. The `MCG` state is odd when `seed` is even. An odd `seed` gives an even state and a shorter period.
 
 ### Drawing values
 
