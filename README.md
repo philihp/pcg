@@ -85,6 +85,15 @@ const state = createPcg32(
 
 See [`CHANGELOG.md`](./CHANGELOG.md) for the full set of changes.
 
+## Deprecations
+
+These exports are deprecated. Version 5.0.0 will remove them.
+
+- `toBigInt(u)`: use `(BigInt(u.hi) << 32n) | BigInt(u.lo)`.
+- `fromBigInt(v)`: use `{ hi: Number((v >> 32n) & 0xffffffffn), lo: Number(v & 0xffffffffn) }`.
+- `LongLike`: use `bigint | number | string`.
+- `StreamSchemeName`: use `keyof typeof StreamScheme`.
+
 ## Thanks
 
 - [@kripod](https://github.com/kripod/), who wrote the original [`pcg.js`](https://github.com/kripod/pcg.js).

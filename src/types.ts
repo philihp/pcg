@@ -17,7 +17,7 @@ export const StreamScheme = {
 
 export type StreamScheme = (typeof StreamScheme)[keyof typeof StreamScheme]
 
-/** @deprecated Will be removed in 3.0.0. Use `keyof typeof StreamScheme` directly. */
+/** @deprecated Will be removed in 5.0.0. Use `keyof typeof StreamScheme` directly. */
 export type StreamSchemeName = keyof typeof StreamScheme
 
 // JSON-serializable representation of an unsigned 64-bit integer split into
@@ -29,7 +29,7 @@ export type Uint64 = {
 
 export type SchemeFn = (pcg: PCGState) => Uint64
 
-/** @deprecated Will be removed in 3.0.0. Use `bigint | number | string` directly. */
+/** @deprecated Will be removed in 5.0.0. Use `bigint | number | string` directly. */
 export type LongLike = bigint | number | string
 
 // Reserved for future PCG variants (e.g. pcg64). Stored on every PCGState so
