@@ -58,6 +58,31 @@ const xshRs = (hi: number, lo: number): number => {
 
 const xslRr = (hi: number, lo: number): number => ror32(hi >>> 27, (hi ^ lo) >>> 0)
 
+// The multiplier of the reference rxs_m_64_32, 12605985483714917081, in halves.
+const RXS_M_MULT_HI = 0xaef17502
+const RXS_M_MULT_LO = 0x108ef2d9
+
+// The reference pcg_output_rxs_m_64_32: xor the state with a copy of itself
+// that is shifted right by a count from its top five bits, multiply, and keep
+// the high word of the product.
+const rxsM = (hi: number, lo: number): number => {
+  // The count is 5 to 36. A JavaScript shift count wraps at 32, so a count of
+  // 32 or more is written out: the high word of the shifted copy is then 0,
+  // and its low word comes from `hi`.
+  const shift = (hi >>> 27) + 5
+  const shiftedHi = shift < 32 ? hi >>> shift : 0
+  const shiftedLo = shift < 32 ? (lo >>> shift) | (hi << (32 - shift)) : hi >>> (shift - 32)
+  return mulHi64((hi ^ shiftedHi) >>> 0, (lo ^ shiftedLo) >>> 0, RXS_M_MULT_HI, RXS_M_MULT_LO)
+}
+
+// RXS_M_XS stays as it is, so that a stored state replays the same values.
+// It is not the PCG function of that name. It has the constants of the 16-bit
+// reference function (13, 3, 62169, 11), and it uses (state >>> 13) + 3 as a
+// value to xor with, where the reference uses it as a shift count. As a
+// result, output bit k depends only on the low 25 + k bits of the state: it
+// repeats after 2^(25 + k) steps at most, and bits 56 to 63 of the state never
+// reach the output. Do not correct this function in place, because that
+// changes the values of every stored state. RXS_M above is the correct one.
 const rxsMXs = (hi: number, lo: number): number => {
   // (state >>> 13) + 3, with the carry out of the low word
   const sumLo = (((lo >>> 13) | (hi << 19)) >>> 0) + 3
@@ -90,6 +115,8 @@ export const pcg32Output = (pcg: PCGState): number => {
       return xslRr(hi, lo)
     case OutputFnType.RXS_M_XS:
       return rxsMXs(hi, lo)
+    case OutputFnType.RXS_M:
+      return rxsM(hi, lo)
     default:
       return unknownOutputFn(pcg.outputFnType)
   }

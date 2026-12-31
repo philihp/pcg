@@ -53,7 +53,10 @@ const state = createPcg32(
 | `XSH_RR` _(default)_ | xor-shift high, random rotate. The PCG default; good all-rounder.              |
 | `XSH_RS`             | xor-shift high, random shift. Slightly faster, marginally weaker.              |
 | `XSL_RR`             | xor-shift low, random rotate.                                                  |
-| `RXS_M_XS`           | random xor-shift, multiply, xor-shift. Strongest of the four; slightly slower. |
+| `RXS_M`              | random xor-shift, multiply. The reference `rxs_m` function for 32 output bits. |
+| `RXS_M_XS`           | Deprecated. Use `RXS_M`. See the note below.                                   |
+
+**`RXS_M_XS` is deprecated.** It is not the PCG function of that name. The lowest bit of its output repeats after 2^25 draws, so `randomInt(0, 2)` repeats after 33,554,432 draws. Its output does not change: a stored state replays the same values. Use `RXS_M` for new states. Version 5.0.0 will remove the name `OutputFnType.RXS_M_XS`. A stored state with the tag value 4 will continue to operate.
 
 **Stream schemes** (`StreamScheme`) — how the increment is chosen each step.
 

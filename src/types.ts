@@ -2,7 +2,14 @@ export const OutputFnType = {
   XSH_RR: 0,
   XSH_RS: 1,
   XSL_RR: 2,
+  /**
+   * @deprecated Will be removed in 5.0.0. Use `RXS_M`. This function is not
+   * the PCG RXS-M-XS function, and the low bits of its output have short
+   * periods. Only the name goes in 5.0.0. The tag value 4 continues to
+   * operate, so a stored state replays the same values.
+   */
   RXS_M_XS: 4,
+  RXS_M: 5,
 } as const
 
 export type OutputFnType = (typeof OutputFnType)[keyof typeof OutputFnType]
